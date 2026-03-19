@@ -23,6 +23,7 @@ pipeline {
                         done
                     else
                         echo "[ERROR]: JENKINS_HOME/plugins not found or not accessible"
+                    fi
                 '''
             }
         }
