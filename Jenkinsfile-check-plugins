@@ -15,6 +15,25 @@ pipeline {
                 // }
             }
         }
+        stage('Check plugins via sh') {
+            steps {
+                echo '======== Проверка плагинов через sh ========'
+                // echo '[ERROR]: Вариант через pluginManager не работает'
+                sh '''
+                    if [ -d "$JENKINS_HOME/plugins" ]; then
+                        echo "=== Installed Jenkins Plugins ==="
+                        for manifest in $JENKINS_HOME/plugins/*/META-INF/MANIFEST.MF; do
+                            if [ -f "$manifest" ]; then
+                                plugin_name=$(grep "Short-Name:" "$manifest" | cut -d: -f2 | tr -d ' ')
+                                plugin_version=$(grep "Plugin-Version:" "$manifest" | cut -d: -f2 | tr -d ' ')
+                                echo "$plugin_name:$plugin_version"
+                            fi
+                        done
+                    else
+                        echo "[ERROR]: JENKINS_HOME/plugins not found or not accessible"
+                '''
+            }
+        }
     }
     post {
         always {
