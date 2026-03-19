@@ -1,0 +1,29 @@
+pipeline {
+    agent {
+        label 'dwh'
+    }
+    stages{
+        stage('Check plugins') {
+            steps {
+                echo '======== Проверка плагинов ========'
+                script {
+                    def plugins = Jenkins.instance.pluginManager.plugins
+                    plugins.sort { it.shortName }.each { plugin ->
+                        echo "Plugin: ${plugin.shortName} | Version: ${plugin.version}"
+                    }
+                }
+            }
+        }
+    }
+    post {
+        always {
+            echo '========always========'
+        }
+        success {
+            echo '========pipeline executed successfully ========'
+        }
+        failure {
+            echo '========pipeline execution failed========'
+        }
+    }
+}
