@@ -20,7 +20,7 @@ pipeline {
                         for manifest in $JENKINS_HOME/plugins/*/META-INF/MANIFEST.MF; do
                             if [ -f "$manifest" ]; then
                                 plugin_name=$(grep "Short-Name:" "$manifest" | cut -d: -f2- | xargs)
-                                plugin_version=$(grep "Plugin-Version:" "$manifest" | cut -d: -f2 -| xargs)
+                                plugin_version=$(grep "Plugin-Version:" "$manifest" | cut -d: -f2- | xargs)
                                 echo "$plugin_name:$plugin_version"
                             fi
                         done
