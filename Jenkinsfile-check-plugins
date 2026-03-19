@@ -14,6 +14,7 @@ pipeline {
                 echo "Jenkins переменная: ${JENKINS_HOME}"
                 sh "ls -la ${JENKINS_HOME}"
                 sh '''
+                    set +X
                     if [ -d "$JENKINS_HOME/plugins" ]; then
                         echo "=== Installed Jenkins Plugins ==="
                         for manifest in $JENKINS_HOME/plugins/*/META-INF/MANIFEST.MF; do
