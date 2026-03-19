@@ -6,19 +6,11 @@ pipeline {
         stage('Check plugins') {
             steps {
                 echo '======== Проверка плагинов ========'
-                echo '[ERROR]: Вариант через plugin Manager не работает'
-                // script {
-                //     def plugins = Jenkins.instance.pluginManager.plugins
-                //     plugins.sort { it.shortName }.each { plugin ->
-                //         echo "Plugin: ${plugin.shortName} | Version: ${plugin.version}"
-                //     }
-                // }
             }
         }
         stage('Check plugins via sh') {
             steps {
                 echo '======== Проверка плагинов через sh ========'
-                // echo '[ERROR]: Вариант через pluginManager не работает'
                 sh '''
                     if [ -d "$JENKINS_HOME/plugins" ]; then
                         echo "=== Installed Jenkins Plugins ==="
