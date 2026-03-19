@@ -12,6 +12,7 @@ pipeline {
             steps {
                 echo '======== Проверка плагинов через sh ========'
                 echo "Jenkins переменная: ${JENKINS_HOME}"
+                sh "ls -la ${JENKINS_HOME}"
                 sh '''
                     if [ -d "$JENKINS_HOME/plugins" ]; then
                         echo "=== Installed Jenkins Plugins ==="
