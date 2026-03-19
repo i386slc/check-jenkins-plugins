@@ -1,14 +1,14 @@
 pipeline {
-    agent {
-        label 'dwh'
-    }
+    agent none
     stages{
         stage('Check plugins') {
+            agent { label 'dwh' }
             steps {
                 echo '======== Проверка плагинов ========'
             }
         }
         stage('Check plugins via sh') {
+            agent { label 'master' }
             steps {
                 echo '======== Проверка плагинов через sh ========'
                 echo "Jenkins переменная: ${JENKINS_HOME}"
