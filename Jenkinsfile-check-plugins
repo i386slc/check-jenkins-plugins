@@ -19,8 +19,8 @@ pipeline {
                         echo "=== Installed Jenkins Plugins ==="
                         for manifest in $JENKINS_HOME/plugins/*/META-INF/MANIFEST.MF; do
                             if [ -f "$manifest" ]; then
-                                plugin_name=$(grep "Short-Name:" "$manifest" | cut -d: -f2- | xargs)
-                                plugin_version=$(grep "Plugin-Version:" "$manifest" | cut -d: -f2- | xargs)
+                                plugin_name=$(grep "Short-Name:" "$manifest" | cut -d: -f2- | tr -d '\n\r' | tr -s ' ')
+                                plugin_version=$(grep "Plugin-Version:" "$manifest" | cut -d: -f2- | tr -d '\n\r' | tr -s ' ')
                                 echo "$plugin_name:$plugin_version"
                             fi
                         done
