@@ -6,7 +6,7 @@ pipeline {
         stage('Check plugins') {
             steps {
                 echo '======== Проверка плагинов ========'
-                echo '[ERROR]: Вариант через pluginManager не работает'
+                echo '[ERROR]: Вариант через plugin Manager не работает'
                 // script {
                 //     def plugins = Jenkins.instance.pluginManager.plugins
                 //     plugins.sort { it.shortName }.each { plugin ->
